@@ -81,8 +81,8 @@ const SimulatorView = () => {
     try {
       const res = await testApi({
         url: scenario.endpoint,
-        method: scenario.method,
-        headers: apiKey ? { 'x-api-key': apiKey } : {}
+        method: scenario.method === 'ALL' ? 'GET' : scenario.method,
+        headers: apiKey ? { 'x-api-key': apiKey, 'x-user-id': apiKey } : {}
       });
       
       result = {

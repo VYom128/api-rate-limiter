@@ -35,7 +35,7 @@ const extractKey = (req, strategy) => {
       return req.headers['x-api-key'] || req.ip;
     case 'USER_ID':
       // Fallback to IP if user is not authenticated
-      return (req.user && req.user.id) ? req.user.id : req.ip;
+      return req.headers['x-user-id'] || (req.user && req.user.id) ? (req.headers['x-user-id'] || req.user.id) : req.ip;
     case 'IP':
     default:
       return req.ip;
